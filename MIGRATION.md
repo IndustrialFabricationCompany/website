@@ -85,7 +85,7 @@ The answer should contain `ddf5be2174e0202ca4471d635739b1` before completing ver
 
 - [ ] Replace the captured content in `site/` with the new website, keeping the published domain and deployment workflow.
 - [ ] Review URLs, redirects, metadata, sitemap, and contact handling for the replacement site; validate and publish it through `main`.
-- [ ] Once the replacement is live and accepted, delete this document and its temporary link in the README. Review whether the migration reference files under `docs/` are still needed.
+- [ ] Once the replacement is live and accepted, delete this document and its temporary link in the README.
 
 ## Capture and implementation notes
 
@@ -108,7 +108,7 @@ Checked November 27, 2026 (Pacific time). After the original host blocked earlie
 | Original path | Response | Migration |
 | --- | --- | --- |
 | `/favicon.ico` | 200 | Exact response bytes saved as `site/favicon.ico`; all 11 pages link to it. |
-| `/sitemap.xml` | 200 | Original retained in `docs/original-sitemap.xml`; published version adapted to the static site. |
+| `/sitemap.xml` | 200 | Published version adapted to the static site. |
 | `/robots.txt` | 404 | No file to copy. |
 | `/apple-touch-icon.png` | 404 | No file to copy. |
 | `/apple-touch-icon-precomposed.png` | 404 | No file to copy. |
@@ -119,7 +119,7 @@ Checked November 27, 2026 (Pacific time). After the original host blocked earlie
 
 The original favicon is a 16×16 PNG payload served under the `.ico` filename. It replaces the temporary Google-cached PNG; its contents are preserved unchanged. Relative icon links support both the GitHub Pages project URL and a custom domain.
 
-The original sitemap was last updated in 2019. The published `site/sitemap.xml` lists the 11 migrated pages and two specification PDFs using the configured custom domain, `https://indfabco.com/`, and `.html` paths. The duplicate homepage entry and legacy `platform-fabrication.php` and `architectural.php` entries have no counterparts in the migrated site and are omitted from the published sitemap; they remain in the reference copy. No request was made to those legacy pages in this audit. Update the URL prefix in `site/sitemap.xml` if the custom domain changes.
+The original sitemap was last updated in 2019. The published `site/sitemap.xml` lists the 11 migrated pages and two specification PDFs using the configured custom domain, `https://indfabco.com/`, and `.html` paths. The duplicate homepage entry and legacy `platform-fabrication.php` and `architectural.php` entries have no counterparts in the migrated site and are omitted from the published sitemap. The temporary source sitemap archive has been removed. No request was made to those legacy pages in this audit. Update the URL prefix in `site/sitemap.xml` if the custom domain changes.
 
 The retrieved home page declares charset, viewport, and compatibility metadata, but no favicon link, touch icon, web manifest, canonical URL, description, or social preview tags. This audit covers the paths above, not an exhaustive server file listing.
 
