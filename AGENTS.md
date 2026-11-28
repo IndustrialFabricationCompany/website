@@ -37,7 +37,3 @@ Follow the publishing workflow in [README.md](README.md#publishing):
 4. Verify the affected public pages or assets after a successful deployment. The public domain and Pages setup are documented in the README.
 
 A manual run on `main` is also available through **Actions → Validate and deploy GitHub Pages → Run workflow**. Deploy the `_site/` artifact through the existing Pages workflow; no separate hosting service or `CNAME` file is needed for this Actions-based setup.
-
-## Accessing the original host
-
-Earlier batch downloads triggered the original host's IP protections. If further checks against that host are needed, make one request at a time with at least 15 seconds between requests. Stop on security rejections, connection resets, or timeouts; do not retry in batches. Prefer already captured files under `site/` and `docs/` when they answer the question.
