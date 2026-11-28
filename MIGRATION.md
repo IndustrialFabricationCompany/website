@@ -109,4 +109,3 @@ The original sitemap was last updated in 2019. The published `site/sitemap.xml` 
 The retrieved home page declares charset, viewport, and compatibility metadata, but no favicon link, touch icon, web manifest, canonical URL, description, or social preview tags. This audit covers the paths above, not an exhaustive server file listing.
 
 Additional metadata files placed under `site/` are included by the build automatically.
-
