@@ -23,13 +23,27 @@ All local links are relative, so the site works under `/website/` or a future cu
 
 ## Site metadata audit
 
-On November 27, 2026 (Pacific time), the original home page at `www.indfabco.com/index.php` was retrieved again. It declares charset, viewport, and compatibility metadata, but no favicon, touch icon, web manifest, canonical URL, description, or social preview tags.
+Checked November 27, 2026 (Pacific time). After the original host blocked earlier batch requests, the follow-up check used one request at a time, with 15-second pauses, no retries, and a stop condition for errors or security rejections. All nine checks completed with HTTP 200 or 404.
 
-Direct checks for `favicon.ico`, `favicon.png`, `apple-touch-icon.png`, `apple-touch-icon-precomposed.png`, `site.webmanifest`, `manifest.json`, `browserconfig.xml`, `robots.txt`, `sitemap.xml`, `sitemap_index.xml`, `humans.txt`, and `.well-known/security.txt` could not establish whether those files exist: the original host returned HTTP 406 or connection timeouts. These requests also failed through the web fetch service. The original `.ico` file and other metadata files could not be retrieved directly.
+| Original path | Response | Migration |
+| --- | --- | --- |
+| `/favicon.ico` | 200 | Exact response bytes saved as `site/favicon.ico`; all 11 pages link to it. |
+| `/sitemap.xml` | 200 | Original retained in `docs/original-sitemap.xml`; published version adapted to the static site. |
+| `/robots.txt` | 404 | No file to copy. |
+| `/apple-touch-icon.png` | 404 | No file to copy. |
+| `/apple-touch-icon-precomposed.png` | 404 | No file to copy. |
+| `/site.webmanifest` | 404 | No file to copy. |
+| `/manifest.json` | 404 | No file to copy. |
+| `/browserconfig.xml` | 404 | No file to copy. |
+| `/sitemap_index.xml` | 404 | No file to copy. |
 
-The IFC favicon was subsequently recovered as a 16×16 PNG from [Google’s favicon cache](https://www.google.com/s2/favicons?domain=indfabco.com&sz=128) and saved unchanged as `site/favicon.png`. All HTML pages link to it using a relative URL, supporting both project hosting and a custom domain. The cache date is unknown; this PNG is not verified as a byte-for-byte copy of the original `.ico`. DuckDuckGo returned no cached favicon.
+The original favicon is a 16×16 PNG payload served under the `.ico` filename. It replaces the temporary Google-cached PNG; its contents are preserved unchanged. Relative icon links support both the GitHub Pages project URL and a custom domain.
 
-Place any other recovered metadata files at the appropriate paths under `site/`; the build includes them automatically.
+The original sitemap was last updated in 2019. The published `site/sitemap.xml` lists the 11 migrated pages and two specification PDFs using their current GitHub Pages URLs and `.html` paths. The duplicate homepage entry and legacy `platform-fabrication.php` and `architectural.php` entries have no counterparts in the migrated site and are omitted from the published sitemap; they remain in the reference copy. No request was made to those legacy pages in this audit. **When switching to a custom domain, update the URL prefix in `site/sitemap.xml`.**
+
+The retrieved home page declares charset, viewport, and compatibility metadata, but no favicon link, touch icon, web manifest, canonical URL, description, or social preview tags. This audit covers the paths above, not an exhaustive server file listing.
+
+Additional metadata files placed under `site/` are included by the build automatically.
 
 ## Content and migration details
 

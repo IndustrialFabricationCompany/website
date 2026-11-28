@@ -1,0 +1,56 @@
+[
+  {
+    "file": "favicon.ico",
+    "response": "200 image/x-icon",
+    "bytes": 727,
+    "error": ""
+  },
+  {
+    "file": "robots.txt",
+    "response": "404 text/html",
+    "bytes": 1251,
+    "error": ""
+  },
+  {
+    "file": "sitemap.xml",
+    "response": "200 application/xml",
+    "bytes": 3788,
+    "error": ""
+  },
+  {
+    "file": "apple-touch-icon.png",
+    "response": "404 text/html",
+    "bytes": 1251,
+    "error": ""
+  },
+  {
+    "file": "apple-touch-icon-precomposed.png",
+    "response": "404 text/html",
+    "bytes": 1251,
+    "error": ""
+  },
+  {
+    "file": "site.webmanifest",
+    "response": "404 text/html",
+    "bytes": 1251,
+    "error": ""
+  },
+  {
+    "file": "manifest.json",
+    "response": "404 text/html",
+    "bytes": 1251,
+    "error": ""
+  },
+  {
+    "file": "browserconfig.xml",
+    "response": "404 text/html",
+    "bytes": 1251,
+    "error": ""
+  },
+  {
+    "file": "sitemap_index.xml",
+    "response": "404 text/html",
+    "bytes": 1251,
+    "error": ""
+  }
+]
