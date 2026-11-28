@@ -25,9 +25,11 @@ All local links are relative, so the site works under `/website/` or a future cu
 
 On November 27, 2026 (Pacific time), the original home page at `www.indfabco.com/index.php` was retrieved again. It declares charset, viewport, and compatibility metadata, but no favicon, touch icon, web manifest, canonical URL, description, or social preview tags.
 
-Direct checks for `favicon.ico`, `favicon.png`, `apple-touch-icon.png`, `apple-touch-icon-precomposed.png`, `site.webmanifest`, `manifest.json`, `browserconfig.xml`, `robots.txt`, `sitemap.xml`, `sitemap_index.xml`, `humans.txt`, and `.well-known/security.txt` could not establish whether those files exist: the original host returned HTTP 406 or connection timeouts. These requests also failed through the web fetch service. **Copying the original favicon and any additional metadata files remains incomplete until they can be retrieved.**
+Direct checks for `favicon.ico`, `favicon.png`, `apple-touch-icon.png`, `apple-touch-icon-precomposed.png`, `site.webmanifest`, `manifest.json`, `browserconfig.xml`, `robots.txt`, `sitemap.xml`, `sitemap_index.xml`, `humans.txt`, and `.well-known/security.txt` could not establish whether those files exist: the original host returned HTTP 406 or connection timeouts. These requests also failed through the web fetch service. The original `.ico` file and other metadata files could not be retrieved directly.
 
-Place recovered metadata files at the appropriate paths under `site/`; the build includes them automatically. If a favicon is recovered, add a relative icon link to each HTML page so it also works at the GitHub Pages project URL.
+The IFC favicon was subsequently recovered as a 16×16 PNG from [Google’s favicon cache](https://www.google.com/s2/favicons?domain=indfabco.com&sz=128) and saved unchanged as `site/favicon.png`. All HTML pages link to it using a relative URL, supporting both project hosting and a custom domain. The cache date is unknown; this PNG is not verified as a byte-for-byte copy of the original `.ico`. DuckDuckGo returned no cached favicon.
+
+Place any other recovered metadata files at the appropriate paths under `site/`; the build includes them automatically.
 
 ## Content and migration details
 
