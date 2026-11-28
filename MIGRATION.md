@@ -1,0 +1,112 @@
+# Migration to GitHub Pages
+
+> **Temporary document: this file can be deleted after the replacement website is live.** It tracks the capture and hosting cutover of the old site, not the long-term website workflow.
+
+## Purpose
+
+Preserve the existing indfabco.com website, move that static copy from the original host to GitHub Pages, and then replace it with the new website. Moving hosting first keeps the hosting cutover separate from launching the redesign. See [README.md](README.md) for local development and publishing instructions.
+
+## Current status
+
+Checked November 27, 2026 (Pacific time):
+
+- The repository is public, and the captured site has deployed successfully through GitHub Actions.
+- Published files are under `site/`; the build stages them in `_site/`.
+- The Pages custom domain is set to `indfabco.com`.
+- The DNS resolver used for this check still returned `45.42.212.133` for both `indfabco.com` and `www.indfabco.com`. No apex AAAA record or `www` CNAME was returned.
+- GitHub reported no custom-domain certificate and `https_enforced: false`.
+- No TXT answer was returned for `_github-pages-challenge-IndustrialFabricationCompany.indfabco.com`. Organization-level domain verification has not been confirmed.
+
+This is a dated snapshot. Recheck DNS and Pages settings before marking the remaining items complete.
+
+## Remaining cutover checklist
+
+### Domain ownership verification
+
+- [ ] In the **IndustrialFabricationCompany organization settings → Pages**, add `indfabco.com` as a verified domain. This is separate from the custom-domain field in repository settings.
+- [ ] Publish the exact DNS TXT name and token GitHub supplies. The expected name follows `_github-pages-challenge-IndustrialFabricationCompany.indfabco.com`; use the value shown by GitHub.
+- [ ] Confirm the TXT record resolves, click **Verify** in organization settings, and retain the TXT record after verification.
+- [x] Set the repository's Pages custom domain to `indfabco.com`, before pointing DNS at Pages.
+
+[GitHub domain verification instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages).
+
+### DNS cutover
+
+- [ ] Save the current DNS records for rollback, including the original website IP `45.42.212.133`.
+- [ ] Replace the apex website A record with the four GitHub Pages A records below.
+- [ ] Replace the `www` website record with the CNAME below. Its value excludes the repository path.
+- [ ] Preserve email records (MX and related TXT records), the verification TXT record, and the Shopify `shop` records.
+- [ ] If using IPv6, publish GitHub's four AAAA records below; remove conflicting website AAAA records.
+- [ ] Confirm the new records resolve through the authoritative DNS servers and public resolvers, and that the Pages DNS check succeeds. Propagation can take up to 24 hours.
+
+| Type | Host | Value |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `industrialfabricationcompany.github.io` |
+| AAAA (optional) | `@` | `2606:50c0:8000::153` |
+| AAAA (optional) | `@` | `2606:50c0:8001::153` |
+| AAAA (optional) | `@` | `2606:50c0:8002::153` |
+| AAAA (optional) | `@` | `2606:50c0:8003::153` |
+
+[GitHub DNS configuration instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+
+### HTTPS and acceptance checks
+
+- [ ] Wait for GitHub to provision the custom-domain certificate after DNS passes its check.
+- [ ] Enable **Enforce HTTPS** in repository **Settings → Pages** when available.
+- [ ] Check valid HTTPS for both `indfabco.com` and `www.indfabco.com`; confirm `www` redirects to the apex domain and HTTP redirects to HTTPS.
+- [ ] Check pages, navigation, images, fonts, favicon, PDFs, and sitemap on the custom domain; check for mixed-content errors.
+- [ ] Confirm the CoffeeCup form loads and arrange an authorized end-to-end inquiry test, including receipt. Confirm the Shopify shop link and accessiBe widget work on the domain.
+- [ ] Decide how to handle existing `.php` links and search results. The static copy uses `.html`; legacy `.php` redirects have not been implemented.
+- [ ] Review the two legacy sitemap entries, `platform-fabrication.php` and `architectural.php`, before retiring the original host; they are not part of the captured pages.
+- [ ] Keep the original hosting available until the cutover is accepted and rollback is no longer needed.
+
+[GitHub HTTPS instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https).
+
+### Replacement website launch
+
+- [ ] Replace the captured content in `site/` with the new website, keeping the published domain and deployment workflow.
+- [ ] Review URLs, redirects, metadata, sitemap, and contact handling for the replacement site; validate and publish it through `main`.
+- [ ] Once the replacement is live and accepted, delete this document and its temporary link in the README. Review whether the migration reference files under `docs/` are still needed.
+
+## Capture and implementation notes
+
+The original public site was captured November 27, 2026 (Pacific time). The static copy preserves its business content, branding, photos, specification PDFs, and page layout.
+
+- Eleven pages are included: Home, About, Facility, Capabilities, Ducting, Stacks, Tanks/Piping, Structural, Weld Test Bender, Optional Plungers and Accessories, and Contact.
+- Public `.php` URLs were fetched as rendered HTML and saved as `.html`; links between pages and to downloads now resolve locally. The original server-side PHP source was not available, so this repository does not reproduce or make claims about unseen server-side behavior.
+- Bootstrap, jQuery, Font Awesome, fonts, images, and both specification PDFs are stored locally. Existing library license headers remain intact; bundled library license text is in `site/licenses/`. Original business content and images belong to their respective owners; no new license is assigned to them.
+- The contact form remains with the existing CoffeeCup provider. Its provider embed is loaded directly over HTTPS, with the original visible content preserved. The hosted form loads, but submitting a real inquiry has not been tested.
+- The Shopify shop remains at `https://shop.indfabco.com/`; commerce is not hosted by GitHub Pages.
+- The existing accessiBe widget still loads from its provider; availability or domain licensing is managed there.
+- Duplicate `<head>` elements emitted by the original editor were consolidated, page titles were made descriptive, and the document language was set to English. Three CSS references already returning 404 on the original site (unused legacy navigation icons and an SVG font fallback) were removed. Working font formats remain.
+- Footer copyright text is a snapshot of the original rendered page and should be updated as needed.
+
+
+## Site metadata audit
+
+Checked November 27, 2026 (Pacific time). After the original host blocked earlier batch requests, the follow-up check used one request at a time, with 15-second pauses, no retries, and a stop condition for errors or security rejections. All nine checks completed with HTTP 200 or 404.
+
+| Original path | Response | Migration |
+| --- | --- | --- |
+| `/favicon.ico` | 200 | Exact response bytes saved as `site/favicon.ico`; all 11 pages link to it. |
+| `/sitemap.xml` | 200 | Original retained in `docs/original-sitemap.xml`; published version adapted to the static site. |
+| `/robots.txt` | 404 | No file to copy. |
+| `/apple-touch-icon.png` | 404 | No file to copy. |
+| `/apple-touch-icon-precomposed.png` | 404 | No file to copy. |
+| `/site.webmanifest` | 404 | No file to copy. |
+| `/manifest.json` | 404 | No file to copy. |
+| `/browserconfig.xml` | 404 | No file to copy. |
+| `/sitemap_index.xml` | 404 | No file to copy. |
+
+The original favicon is a 16×16 PNG payload served under the `.ico` filename. It replaces the temporary Google-cached PNG; its contents are preserved unchanged. Relative icon links support both the GitHub Pages project URL and a custom domain.
+
+The original sitemap was last updated in 2019. The published `site/sitemap.xml` lists the 11 migrated pages and two specification PDFs using the configured custom domain, `https://indfabco.com/`, and `.html` paths. The duplicate homepage entry and legacy `platform-fabrication.php` and `architectural.php` entries have no counterparts in the migrated site and are omitted from the published sitemap; they remain in the reference copy. No request was made to those legacy pages in this audit. Update the URL prefix in `site/sitemap.xml` if the custom domain changes.
+
+The retrieved home page declares charset, viewport, and compatibility metadata, but no favicon link, touch icon, web manifest, canonical URL, description, or social preview tags. This audit covers the paths above, not an exhaustive server file listing.
+
+Additional metadata files placed under `site/` are included by the build automatically.
+
