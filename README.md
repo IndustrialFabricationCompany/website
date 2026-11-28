@@ -19,7 +19,7 @@ The workflow in `.github/workflows/pages.yml` validates pull requests and publis
 
 <https://industrialfabricationcompany.github.io/website/>
 
-All local links are relative, so the site works under `/website/` or a future custom domain. There is deliberately no `CNAME` file; the existing `indfabco.com` domain has not been moved. Private repository hosting requires an eligible GitHub plan. See [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+All local links are relative, so the site works under `/website/` or a custom domain. GitHub Pages is now configured for `indfabco.com`; DNS propagation and certificate provisioning are managed separately. The Actions publishing source does not require a `CNAME` file. Private repository hosting requires an eligible GitHub plan. See [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ## Site metadata audit
 
@@ -39,7 +39,7 @@ Checked November 27, 2026 (Pacific time). After the original host blocked earlie
 
 The original favicon is a 16×16 PNG payload served under the `.ico` filename. It replaces the temporary Google-cached PNG; its contents are preserved unchanged. Relative icon links support both the GitHub Pages project URL and a custom domain.
 
-The original sitemap was last updated in 2019. The published `site/sitemap.xml` lists the 11 migrated pages and two specification PDFs using their current GitHub Pages URLs and `.html` paths. The duplicate homepage entry and legacy `platform-fabrication.php` and `architectural.php` entries have no counterparts in the migrated site and are omitted from the published sitemap; they remain in the reference copy. No request was made to those legacy pages in this audit. **When switching to a custom domain, update the URL prefix in `site/sitemap.xml`.**
+The original sitemap was last updated in 2019. The published `site/sitemap.xml` lists the 11 migrated pages and two specification PDFs using the configured custom domain, `https://indfabco.com/`, and `.html` paths. The duplicate homepage entry and legacy `platform-fabrication.php` and `architectural.php` entries have no counterparts in the migrated site and are omitted from the published sitemap; they remain in the reference copy. No request was made to those legacy pages in this audit. Update the URL prefix in `site/sitemap.xml` if the custom domain changes.
 
 The retrieved home page declares charset, viewport, and compatibility metadata, but no favicon link, touch icon, web manifest, canonical URL, description, or social preview tags. This audit covers the paths above, not an exhaustive server file listing.
 
