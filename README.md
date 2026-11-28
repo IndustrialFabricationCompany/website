@@ -2,18 +2,24 @@
 
 The static website for [Industrial Fabrication Company](https://indfabco.com/), hosted on GitHub Pages. All published HTML, styles, scripts, images, fonts, downloads, and metadata live in `site/`.
 
-## Run locally
+## Check and run locally
 
-Requires Python 3.9 or newer. No package installation or JavaScript build tools are needed.
-
-From the repository root:
+Install [Lychee](https://github.com/lycheeverse/lychee) for link checking. On macOS:
 
 ```sh
-python3 scripts/build.py
-python3 -m http.server 8000 --directory _site
+brew install lychee
 ```
 
-Open <http://localhost:8000>. The build checks local HTML and CSS references, then copies `site/` into the ignored `_site/` directory. After editing files under `site/`, run the build again and refresh the browser. `_site/` is generated output; edit the source files in `site/`.
+From the repository root, check the HTML and CSS links and start a local server:
+
+```sh
+lychee --offline --no-progress 'site/**/*.html' 'site/**/*.css'
+python3 -m http.server 8000 --directory site
+```
+
+Open <http://localhost:8000>. Python 3 is only needed for the preview server. Edit files under `site/` and refresh the browser; no build step or JavaScript tooling is required. Rerun Lychee after changes.
+
+The offline check validates local link and asset targets without making network requests. It does not check remote services, HTML structure, browser behavior, or message delivery. Browser-check affected pages and interactions before publishing.
 
 ## GitHub Pages setup
 
@@ -25,11 +31,11 @@ The intended public address is <https://indfabco.com/>. The repository's default
 
 The [Pages workflow](.github/workflows/pages.yml) handles validation and deployment:
 
-- **Pull requests:** run `python3 scripts/build.py` to validate and stage the site; do not publish.
-- **Pushes to `main`:** validate, upload `_site/` as a Pages artifact, and deploy it through the `github-pages` environment.
+- **Pull requests:** check local HTML and CSS links with Lychee in offline mode; do not publish.
+- **Pushes to `main`:** check links, upload `site/` directly as a Pages artifact, and deploy it through the `github-pages` environment.
 - **Manual publishing:** run **Validate and deploy GitHub Pages** from the repository's Actions tab using **Run workflow** on `main`.
 
-To publish a change, edit `site/`, run the build locally, review the changes, and commit and push to `main` (or merge a pull request into `main`). Check the [Actions run](https://github.com/IndustrialFabricationCompany/website/actions/workflows/pages.yml) for deployment success. Only the contents of `site/` are published; documentation and build scripts remain outside the deployed site.
+To publish a change, edit `site/`, run Lychee locally, review the changes, and commit and push to `main` (or merge a pull request into `main`). Check the [Actions run](https://github.com/IndustrialFabricationCompany/website/actions/workflows/pages.yml) for deployment success. Only the contents of `site/` are published; documentation and workflow configuration remain outside the deployed site.
 
 Keep links and asset references relative so local previews and Pages hosting both work. Update absolute URLs in `site/sitemap.xml` if the public domain changes.
 

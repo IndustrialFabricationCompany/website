@@ -5,27 +5,27 @@ This repository contains Industrial Fabrication Company's static website. Start 
 ## Make a change
 
 - Edit published content under `site/`: HTML pages, `css/`, `js/`, `images/`, fonts, downloads, and metadata.
-- Treat `_site/` as generated output. Do not edit or commit it; `scripts/build.py` recreates it from `site/`.
-- Keep documentation, build scripts, and workflow configuration outside `site/` so they are not published.
-- Follow the existing static HTML/CSS/JavaScript structure. No package installation or JavaScript build tools are currently required.
+- The workflow publishes `site/` directly. No generated output directory or custom build script is used.
+- Keep documentation and workflow configuration outside `site/` so they are not published.
+- Follow the existing static HTML/CSS/JavaScript structure. Use Lychee for local link checking; no JavaScript build tools are required.
 - Keep internal links and asset references relative. If pages or the public domain change, update `site/sitemap.xml` too.
 - Keep changes within the requested scope. Preserve existing content and appearance during maintenance unless the user requests a redesign or replacement.
 - Keep the README current when changing development or publishing behavior. While present, [MIGRATION.md](MIGRATION.md) records temporary migration details and remaining cutover steps.
 
 ## Validate and preview locally
 
-From the repository root, using Python 3.9 or newer:
+Install Lychee as described in the README (`brew install lychee` on macOS). From the repository root:
 
 ```sh
-python3 scripts/build.py
-python3 -m http.server 8000 --directory _site
+lychee --offline --no-progress 'site/**/*.html' 'site/**/*.css'
+python3 -m http.server 8000 --directory site
 ```
 
-Open <http://localhost:8000>. Rebuild after each source change and refresh the browser; this server does not rebuild automatically. Stop the server with Ctrl+C when finished.
+Open <http://localhost:8000>. Edit `site/` directly, refresh the browser, and rerun Lychee after changes. There is no build step. Stop the preview server with Ctrl+C when finished.
 
-The build checks HTML doctypes and local HTML/CSS references, then stages the site. Fix build errors before publishing. For website changes, inspect the affected pages and interactions in a browser when available; check relevant narrow and wide layouts. The build does not verify external services or message delivery. Report any verification limits accurately.
+Fix local link errors before publishing. Keep the check in offline mode: remote URLs are excluded and no network requests are made. Lychee does not validate HTML structure, external services, or message delivery. For website changes, inspect affected pages and interactions in a browser when available; check relevant narrow and wide layouts. Report any verification limits accurately.
 
-Review the diff and run `git diff --check`. Documentation-only changes need link and whitespace checks rather than a website rebuild.
+Review the diff and run `git diff --check`. Documentation-only changes need document link and whitespace checks rather than a site check.
 
 ## Publish a change
 
@@ -36,4 +36,4 @@ Follow the publishing workflow in [README.md](README.md#publishing):
 3. Check **Validate and deploy GitHub Pages** in the repository's Actions tab. When publishing, follow the run to completion and resolve failures before reporting success. With GitHub CLI, use `gh run list --workflow pages.yml --branch main` and `gh run watch RUN_ID --exit-status`.
 4. Verify the affected public pages or assets after a successful deployment. The public domain and Pages setup are documented in the README.
 
-A manual run on `main` is also available through **Actions → Validate and deploy GitHub Pages → Run workflow**. Deploy the `_site/` artifact through the existing Pages workflow; no separate hosting service or `CNAME` file is needed for this Actions-based setup.
+A manual run on `main` is also available through **Actions → Validate and deploy GitHub Pages → Run workflow**. Upload `site/` as the Pages artifact and deploy it through the existing Pages workflow; no separate hosting service or `CNAME` file is needed for this Actions-based setup.

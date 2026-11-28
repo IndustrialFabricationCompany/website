@@ -14,21 +14,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Validate and stage site/
-        run: python3 scripts/build.py
+      - name: Check local links with Lychee
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          lycheeVersion: v0.24.2
+          args: --offline --no-progress 'site/**/*.html' 'site/**/*.css'
+          fail: true
+          failIfEmpty: true
       - name: Upload site
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
-          path: _site
+          path: site
 
   deploy:
     if: github.event_name != 'pull_request'
-    needs: build
+    needs: validate
     runs-on: ubuntu-latest
     permissions:
       pages: write

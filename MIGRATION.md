@@ -11,7 +11,7 @@ Preserve the existing indfabco.com website, move that static copy from the origi
 Checked November 27, 2026 (Pacific time):
 
 - The repository is public, and the captured site has deployed successfully through GitHub Actions.
-- Published files are under `site/`; the build stages them in `_site/`.
+- Published files are under `site/`; the current workflow checks links with Lychee and uploads that directory directly.
 - The Pages custom domain is set to `indfabco.com`.
 - The DNS resolver used for this check still returned `45.42.212.133` for both `indfabco.com` and `www.indfabco.com`. No apex AAAA record or `www` CNAME was returned.
 - GitHub reported no custom-domain certificate and `https_enforced: false`.
@@ -123,4 +123,4 @@ The original sitemap was last updated in 2019. The published `site/sitemap.xml` 
 
 The retrieved home page declares charset, viewport, and compatibility metadata, but no favicon link, touch icon, web manifest, canonical URL, description, or social preview tags. This audit covers the paths above, not an exhaustive server file listing.
 
-Additional metadata files placed under `site/` are included by the build automatically.
+Additional metadata files placed under `site/` are published automatically.
