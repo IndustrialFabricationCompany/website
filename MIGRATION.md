@@ -107,7 +107,7 @@ Checked November 27, 2026 (Pacific time). After the original host blocked earlie
 
 | Original path | Response | Migration |
 | --- | --- | --- |
-| `/favicon.ico` | 200 | Exact response bytes saved as `site/favicon.ico`; all 11 pages link to it. |
+| `/favicon.ico` | 200 | Original icon captured and later replaced with the higher-resolution version. |
 | `/sitemap.xml` | 200 | Published version adapted to the static site. |
 | `/robots.txt` | 404 | No file to copy. |
 | `/apple-touch-icon.png` | 404 | No file to copy. |
@@ -117,7 +117,7 @@ Checked November 27, 2026 (Pacific time). After the original host blocked earlie
 | `/browserconfig.xml` | 404 | No file to copy. |
 | `/sitemap_index.xml` | 404 | No file to copy. |
 
-The original favicon is a 16×16 PNG payload served under the `.ico` filename. It replaces the temporary Google-cached PNG; its contents are preserved unchanged. Relative icon links support both the GitHub Pages project URL and a custom domain.
+The original favicon was a 16×16 PNG served as `favicon.ico`. The current favicon traces the existing logo mark in the original icon’s blue. All pages reference the SVG, a multi-resolution ICO, and a 180×180 Apple touch icon using relative links.
 
 The original sitemap was last updated in 2019. The published `site/sitemap.xml` lists the 11 migrated pages and two specification PDFs using the configured custom domain, `https://indfabco.com/`, and `.html` paths. The duplicate homepage entry and legacy `platform-fabrication.php` and `architectural.php` entries have no counterparts in the migrated site and are omitted from the published sitemap. The temporary source sitemap archive has been removed. No request was made to those legacy pages in this audit. Update the URL prefix in `site/sitemap.xml` if the custom domain changes.
 
