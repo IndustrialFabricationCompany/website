@@ -15,7 +15,7 @@ Checked November 27, 2026 (Pacific time):
 - The Pages custom domain is set to `indfabco.com`.
 - The DNS resolver used for this check still returned `45.42.212.133` for both `indfabco.com` and `www.indfabco.com`. No apex AAAA record or `www` CNAME was returned.
 - GitHub reported no custom-domain certificate and `https_enforced: false`.
-- No TXT answer was returned for `_github-pages-challenge-IndustrialFabricationCompany.indfabco.com`. Organization-level domain verification has not been confirmed.
+- Organization-level verification has been requested, and GitHub has supplied the TXT record below. DNS publication and completed verification have not been confirmed; the last DNS check returned no TXT answer.
 
 This is a dated snapshot. Recheck DNS and Pages settings before marking the remaining items complete.
 
@@ -23,10 +23,25 @@ This is a dated snapshot. Recheck DNS and Pages settings before marking the rema
 
 ### Domain ownership verification
 
-- [ ] In the **IndustrialFabricationCompany organization settings → Pages**, add `indfabco.com` as a verified domain. This is separate from the custom-domain field in repository settings.
-- [ ] Publish the exact DNS TXT name and token GitHub supplies. The expected name follows `_github-pages-challenge-IndustrialFabricationCompany.indfabco.com`; use the value shown by GitHub.
-- [ ] Confirm the TXT record resolves, click **Verify** in organization settings, and retain the TXT record after verification.
+- [x] Request verification for `indfabco.com` in **IndustrialFabricationCompany organization settings → Pages**. GitHub has supplied the TXT record below. This is separate from the custom-domain field in repository settings.
+- [ ] Create the DNS TXT record below using the exact hostname and value.
+- [ ] Wait for DNS propagation (up to 24 hours) and confirm the TXT record resolves.
+- [ ] Click **Verify** in organization settings and confirm verification succeeds. Retain the TXT record afterward.
 - [x] Set the repository's Pages custom domain to `indfabco.com`, before pointing DNS at Pages.
+
+| Type | Full hostname | Value |
+| --- | --- | --- |
+| TXT | `_github-pages-challenge-IndustrialFabricationCompany.indfabco.com` | `ddf5be2174e0202ca4471d635739b1` |
+
+If the DNS editor automatically appends `indfabco.com`, enter only `_github-pages-challenge-IndustrialFabricationCompany` in its Host/Name field.
+
+Check propagation with:
+
+```sh
+dig +short TXT _github-pages-challenge-IndustrialFabricationCompany.indfabco.com
+```
+
+The answer should contain `ddf5be2174e0202ca4471d635739b1` before completing verification in GitHub.
 
 [GitHub domain verification instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages).
 
