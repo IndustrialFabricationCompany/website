@@ -39,6 +39,12 @@ To publish a change, edit `site/`, run Lychee locally, review the changes, and c
 
 Keep links and asset references relative so local previews and Pages hosting both work. Update absolute URLs in `site/sitemap.xml` if the public domain changes.
 
+## Search indexing and older URLs
+
+The sitemap lists the preferred public URLs and matches the canonical link in each page. Keep both up to date when moving or adding a page. The public `robots.txt` allows search crawlers and points to the sitemap.
+
+Older contact and gallery URLs lead to the quote form and relevant Our Work categories. Coupon Bender and accessory pages lead to Shopify. The old PHP paths use static directory indexes with immediate redirects.
+
 ## Temporary migration notes
 
-The existing site is being captured and moved to GitHub Pages before a replacement website is launched. See [MIGRATION.md](MIGRATION.md) for the capture details and remaining domain verification, DNS, and HTTPS checklist. That document can be deleted after the replacement site is live.
+See [MIGRATION.md](MIGRATION.md) for the original site capture and the checks to run after publishing the refresh.

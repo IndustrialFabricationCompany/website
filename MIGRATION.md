@@ -8,6 +8,8 @@ Preserve the existing indfabco.com website, move that static copy from the origi
 
 ## Current status
 
+Checked November 30, 2026 (Pacific time). Route 53 serves DNS, and the original site is live on GitHub Pages with HTTPS enforced. The refresh deploys with the existing Pages workflow. After publishing it, check the five main pages, the older HTML and PHP URLs, the Shopify links, and a quote request from the live domain. Then submit the new sitemap in Google Search Console.
+
 Checked November 27, 2026 (Pacific time):
 
 - The repository is public, and the captured site has deployed successfully through GitHub Actions.
