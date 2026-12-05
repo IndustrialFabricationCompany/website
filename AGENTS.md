@@ -2,6 +2,8 @@
 
 This repository contains Industrial Fabrication Company's static website. Start with [README.md](README.md) for local development, GitHub Pages configuration, and publishing. The deployment implementation is [.github/workflows/pages.yml](.github/workflows/pages.yml).
 
+For Route 53, AWS access, or changes involving another IFC repository, see the private [IFC infrastructure repository](https://github.com/IndustrialFabricationCompany/infrastructure). If it is checked out next to this repo, read `../infrastructure/README.md` and `../infrastructure/AGENTS.md`.
+
 ## Make a change
 
 - Edit published content under `site/`: HTML pages, `css/`, `js/`, `images/`, fonts, downloads, and metadata.
