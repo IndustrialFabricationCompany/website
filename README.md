@@ -41,7 +41,9 @@ Keep links and asset references relative so local previews and Pages hosting bot
 
 ## Search indexing and older URLs
 
-The sitemap lists the preferred public URLs and matches the canonical link in each page. Keep both up to date when moving or adding a page. The public `robots.txt` allows search crawlers and points to the sitemap.
+The sitemap lists the canonical URLs for pages intended to appear in search. Keep the sitemap and canonical links up to date when moving or adding those pages. The public `robots.txt` allows search crawlers and points to the sitemap.
+
+The QuickBooks policy and connection help pages under `site/erp/` stay publicly reachable for Intuit and IFC staff. They use `noindex` and belong outside the sitemap. Crawlers need access to read the `noindex` tag.
 
 Older contact and gallery URLs lead to the quote form and relevant Our Work categories. Coupon Bender and accessory pages lead to Shopify. The old PHP paths use static directory indexes with immediate redirects.
 
