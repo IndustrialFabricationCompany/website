@@ -12,7 +12,7 @@ For Route 53, AWS access, or changes involving another IFC repository, see the p
 - Follow the existing static HTML/CSS/JavaScript structure. Use Lychee for local link checking; no JavaScript build tools are required.
 - Keep internal links and asset references relative. If pages or the public domain change, update `site/sitemap.xml` too.
 - Keep changes within the requested scope. Preserve existing content and appearance during maintenance unless the user requests a redesign or replacement.
-- Keep the README current when changing development or publishing behavior. While present, [MIGRATION.md](MIGRATION.md) records temporary migration details and remaining cutover steps.
+- Keep the README current when changing development or publishing behavior.
 
 ## Validate and preview locally
 

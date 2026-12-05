@@ -46,7 +46,3 @@ The sitemap lists the canonical URLs for pages intended to appear in search. Kee
 The QuickBooks policy and connection help pages under `site/erp/` stay publicly reachable for Intuit and IFC staff. They use `noindex` and belong outside the sitemap. Crawlers need access to read the `noindex` tag.
 
 Older contact and gallery URLs lead to the quote form and relevant Our Work categories. Coupon Bender and accessory pages lead to Shopify. The old PHP paths use static directory indexes with immediate redirects.
-
-## Temporary migration notes
-
-See [MIGRATION.md](MIGRATION.md) for the original site capture and the checks to run after publishing the refresh.
